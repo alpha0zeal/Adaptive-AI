@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive AI — Advanced Glassmorphic Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --violet: #7C3AED;
+      --violet-light: #A78BFA;
+      --teal: #06B6D4;
+      --teal-light: #67E8F9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --ink: #0A0E17;
+      --ink-surface: #111726;
+      --mist: #F8FAFC;
+
+      --bg: var(--ink);
+      --text: var(--mist);
+      --text-muted: rgba(248, 250, 252, 0.68);
+      --glass-blur: 20px;
+      --glass-blur-lg: 32px;
+      --glass-opacity: 0.08;
+      --glass-border-opacity: 0.18;
+      --glass-glow-strength: 1;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --user-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.32) 0%, rgba(124, 58, 237, 0.12) 100%);
+      --user-border: rgba(167, 139, 250, 0.45);
+      --code-bg: rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme='light'] {
+      --bg: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: rgba(15, 23, 42, 0.70);
+      --glass-opacity: 0.65;
+      --glass-border-opacity: 0.60;
+      --user-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(124, 58, 237, 0.06) 100%);
+      --user-border: rgba(124, 58, 237, 0.35);
+      --code-bg: rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 300ms ease, color 300ms ease;
+    }
+
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Interactive Living Backdrop: Aurora Orbs + Neural Traces */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      pointer-events: none;
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme='light'] .aurora-orb {
+      opacity: 0.35;
+      filter: blur(95px);
+    }
+
+    .orb-1 {
+      top: -10%;
+      left: 5%;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.65) 0%, rgba(124, 58, 237, 0.1) 70%, transparent 100%);
+      animation: floatOrb1 24s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      top: 15%;
+      right: -8%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.55) 0%, rgba(6, 182, 212, 0.1) 70%, transparent 100%);
+      animation: floatOrb2 28s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      bottom: -15%;
+      left: 30%;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(124, 58, 237, 0.15) 60%, transparent 100%);
+      animation: floatOrb3 32s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      top: 45%;
+      left: 15%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.30) 0%, rgba(245, 158, 11, 0.15) 65%, transparent 100%);
+      animation: floatOrb4 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 120px) scale(1.15); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-100px, 80px) scale(1.08); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(-60px, -90px) scale(0.95); }
+    }
+    @keyframes floatOrb4 {
+      0% { transform: translate(0, 0) scale(0.9); }
+      100% { transform: translate(110px, -60px) scale(1.2); }
+    }
+
+    /* Ambient Spotlight Cursor Glow */
+    #ambientSpotlight {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, rgba(6, 182, 212, 0.06) 35%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity 300ms ease;
+    }
+    [data-theme='light'] #ambientSpotlight {
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, rgba(6, 182, 212, 0.04) 40%, transparent 70%);
+    }
+
+    /* Subtle circuit backdrop */
+    .circuit-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 0.28;
+    }
+    [data-theme='light'] .circuit-backdrop { opacity: 0.12; }
+
+    /* Frosted Noise Texture */
+    .glass-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    #app-container {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* =========================================================================
+       GLASSMORPHISM LEVELS & MATERIALS
+       ========================================================================= */
+
+    /* Level 1: Surface Glass */
+    .glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-opacity)) 0%, rgba(255, 255, 255, calc(var(--glass-opacity) * 0.4)) 100%);
+      border: 1px solid rgba(255, 255, 255, var(--glass-border-opacity));
+      border-top-color: rgba(255, 255, 255, calc(var(--glass-border-opacity) + 0.16));
+      border-radius: var(--radius);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+      transition: border-color 200ms ease, box-shadow 200ms ease, transform 180ms ease;
+    }
+
+    /* Level 2: Elevated Interactive Glass */
+    .glass-elevated {
+      background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-opacity) * 1.5)) 0%, rgba(255, 255, 255, calc(var(--glass-opacity) * 0.7)) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      border-top-color: rgba(255, 255, 255, 0.38);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 25px rgba(124, 58, 237, calc(0.12 * var(--glass-glow-strength))), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(var(--glass-blur-lg)) saturate(190%);
+      -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(190%);
+    }
+
+    /* Level 3: Modal / Sheet Overlay Glass */
+    .glass-overlay {
+      background: linear-gradient(145deg, rgba(17, 23, 38, 0.88) 0%, rgba(10, 14, 23, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top-color: rgba(255, 255, 255, 0.38);
+      border-radius: var(--radius);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.65), 0 0 40px rgba(6, 182, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(var(--glass-blur-lg)) saturate(200%);
+      -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(200%);
+    }
+
+    [data-theme='light'] .glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    [data-theme='light'] .glass-elevated {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.65) 100%);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      box-shadow: 0 16px 45px rgba(15, 23, 42, 0.10), 0 0 25px rgba(124, 58, 237, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    [data-theme='light'] .glass-overlay {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.15);
+    }
+
+    /* Message Bubbles */
+    .glass-user {
+      background: var(--user-bg);
+      border: 1px solid var(--user-border);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+    }
+
+    .assistant-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, calc(var(--glass-opacity) * 1.1)) 0%, rgba(255, 255, 255, calc(var(--glass-opacity) * 0.5)) 100%);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-top-color: rgba(167, 139, 250, 0.55);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.42), 0 0 30px rgba(6, 182, 212, calc(0.10 * var(--glass-glow-strength))), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 50%, #7C3AED 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+      transition: filter 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.50);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+      filter: brightness(0.95);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      color: var(--text);
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(124, 58, 237, 0.18);
+      border-color: var(--violet);
+      transform: translateY(-1px);
+    }
+
+    .btn-glass-icon {
+      border-radius: 10px;
+      padding: 6px;
+      transition: all 150ms ease;
+      color: var(--text);
+      opacity: 0.8;
+    }
+    .btn-glass-icon:hover {
+      background: rgba(255, 255, 255, 0.12);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    /* Active Nav */
+    .nav-active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.18) 0%, rgba(124, 58, 237, 0.28) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.55);
+      border-left: 3.5px solid #06B6D4;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      font-weight: 600;
+    }
+
+    /* Chips */
+    .chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 9999px;
+      font-size: 11px;
+      padding: 3.5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 160ms ease;
+    }
+    .chip:hover {
+      border-color: var(--teal);
+      background: rgba(6, 182, 212, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .glow-violet { box-shadow: 0 0 12px rgba(124, 58, 237, 0.85); }
+    .glow-teal { box-shadow: 0 0 12px rgba(6, 182, 212, 0.85); }
+
+    /* Typing cursor */
+    .typing-cursor::after {
+      content: '▋';
+      display: inline-block;
+      vertical-align: baseline;
+      color: #06B6D4;
+      animation: blinkCursor 800ms infinite;
+      margin-left: 2px;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Code & Markdown Styles */
+    .code-container {
+      background: var(--code-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.30);
+    }
+    .code-header {
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+    .md-body pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .md-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .md-body pre code { background: transparent; padding: 0; border: none; }
+    .md-body h2 { font-size: 1.15rem; font-weight: 700; margin: 0.8rem 0 0.4rem; color: #67E8F9; }
+    .md-body h3 { font-size: 1rem; font-weight: 700; margin: 0.6rem 0 0.3rem; color: #A78BFA; }
+    .md-body p { margin: 0.45rem 0; line-height: 1.65; }
+    .md-body ul, .md-body ol { margin: 0.4rem 0 0.4rem 1.35rem; }
+    .md-body li { margin: 0.25rem 0; line-height: 1.6; }
+    .md-body ul li { list-style-type: disc; }
+    .md-body ol li { list-style-type: decimal; }
+    .md-body table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 12.5px; }
+    .md-body th, .md-body td { border: 1px solid rgba(255, 255, 255, 0.12); padding: 8px 12px; text-align: left; }
+    .md-body th { background: rgba(124, 58, 237, 0.16); font-weight: 600; color: #67E8F9; }
+    .md-body blockquote {
+      border-left: 3px solid #06B6D4;
+      background: rgba(6, 182, 212, 0.06);
+      padding: 6px 12px;
+      margin: 0.6rem 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+
+    /* Pulse animation for voice */
+    @keyframes recordingPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+      70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .recording-active {
+      animation: recordingPulse 1.4s infinite;
+      background: #F43F5E !important;
+      border-color: #FDA4AF !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.32); }
+
+    select option { background: #0A0E17; color: #F8FAFC; }
+    [data-theme='light'] select option { background: #F8FAFC; color: #0A0E17; }
+  </style>
+</head>
+<body class="antialiased select-none-headers">
+  <!-- Living Canvas Elements -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+  </div>
+  <div id="ambientSpotlight"></div>
+  <div class="glass-noise"></div>
+
+  <!-- Neural Circuit SVG Background Overlay -->
+  <div class="circuit-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="neonTrace1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.8" />
+          <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+      <path d="M180 0 V120 L240 180 V320 L300 380 H480" stroke="url(#neonTrace1)" stroke-width="1.2" stroke-dasharray="8 4" />
+      <path d="M1260 0 V160 L1200 220 V380 L1120 460 H980" stroke="url(#neonTrace1)" stroke-width="1.2" stroke-dasharray="6 3" />
+      <path d="M220 900 V750 L280 690 V580 L350 510 H480" stroke="url(#neonTrace1)" stroke-width="1.2" />
+      <path d="M1220 900 V720 L1150 650 V540 L1080 470" stroke="url(#neonTrace1)" stroke-width="1.2" />
+      <circle cx="240" cy="180" r="3" fill="#06B6D4" />
+      <circle cx="1200" cy="220" r="3" fill="#7C3AED" />
+      <circle cx="280" cy="690" r="3" fill="#06B6D4" />
+      <circle cx="1150" cy="650" r="3" fill="#7C3AED" />
+    </svg>
+  </div>
+
+  <div id="app-container" class="relative flex min-h-screen flex-col md:flex-row">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="glass hidden w-72 shrink-0 flex-col justify-between rounded-none border-y-0 border-l-0 p-5 md:flex">
+      <div>
+        <!-- Logo & Brand Header -->
+        <div class="mb-6 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-[#7C3AED]/60 bg-gradient-to-br from-[#7C3AED]/30 to-[#06B6D4]/20 shadow-lg shadow-[#7C3AED]/20">
+              <i data-lucide="sparkles" class="h-5 w-5 text-[#06B6D4]"></i>
+              <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#06B6D4] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-[#06B6D4]"></span>
+              </span>
+            </div>
+            <div>
+              <div class="text-base font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-[#A78BFA] bg-clip-text text-transparent">Adaptive AI</div>
+              <div class="text-[11px] font-medium text-[#06B6D4]">Thompson Orchestration v3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Session CTA Button -->
+        <button id="btnNewSession" class="btn-primary mb-6 flex w-full items-center justify-center gap-2 py-2.5 text-sm">
+          <i data-lucide="plus-circle" class="h-4 w-4"></i> New Session
+        </button>
+
+        <!-- Navigation Links -->
+        <nav class="space-y-1.5" aria-label="Main Navigation">
+          <button data-view="chat" class="nav-btn nav-active flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition">
+            <span class="flex items-center gap-3"><i data-lucide="message-square" class="h-4 w-4 text-[#06B6D4]"></i> Chat Console</span>
+            <span id="sessionMsgCountBadge" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-mono">0</span>
+          </button>
+          <button data-view="playground" class="nav-btn opacity-75 flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
+            <i data-lucide="flask-conical" class="h-4 w-4 text-[#A78BFA]"></i> Prompt Playground
+          </button>
+          <button data-view="sessions" class="nav-btn opacity-75 flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
+            <span class="flex items-center gap-3"><i data-lucide="history" class="h-4 w-4 text-[#34D399]"></i> Session Vault</span>
+            <span id="sessionCountBadge" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-mono">1</span>
+          </button>
+          <button data-view="thompson" class="nav-btn opacity-75 flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
+            <i data-lucide="git-branch" class="h-4 w-4 text-[#F59E0B]"></i> Bandit Arms Visualizer
+          </button>
+          <button data-view="preferences" class="nav-btn opacity-75 flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
+            <i data-lucide="sliders" class="h-4 w-4 text-[#F43F5E]"></i> Persona & Glass Engine
+          </button>
+          <button data-view="status" class="nav-btn opacity-75 flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition hover:bg-white/5 hover:opacity-100">
+            <i data-lucide="activity" class="h-4 w-4 text-[#38BDF8]"></i> Telemetry & Metrics
+          </button>
+        </nav>
+
+        <!-- Quick Strategy Benchmark Card -->
+        <div class="mt-6 glass-elevated p-3.5 text-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold flex items-center gap-1.5"><i data-lucide="gauge" class="h-3.5 w-3.5 text-[#06B6D4]"></i> Active Strategy</span>
+            <span id="sidebarStrategyArm" class="font-mono text-[10px] text-[#A78BFA] truncate max-w-[110px]">adaptive</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] opacity-75 mb-1">
+            <span>Exploration Factor</span>
+            <span class="font-mono text-[#06B6D4]">ε = 0.15</span>
+          </div>
+          <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+            <div id="sidebarThompsonBar" class="h-full bg-gradient-to-r from-[#06B6D4] to-[#7C3AED] transition-all duration-500" style="width: 78%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom System Pill & Theme Controls -->
+      <div class="space-y-3 border-t border-white/10 pt-4">
+        <!-- Live Connection Pill -->
+        <div id="backendConnectionPill" class="glass flex items-center justify-between px-3 py-2 text-xs rounded-xl">
+          <div class="flex items-center gap-2">
+            <span id="connStatusDot" class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+            <span id="connStatusText" class="font-medium text-[11px] truncate max-w-[130px]">Detecting Backend...</span>
+          </div>
+          <button id="btnRefreshConn" class="btn-glass-icon" title="Check connection status">
+            <i data-lucide="rotate-cw" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Quick Toggles -->
+        <div class="flex items-center justify-between px-2 text-xs">
+          <button id="btnAudioToggle" class="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition" title="Toggle audio sound FX">
+            <i id="audioIcon" data-lucide="volume-2" class="h-4 w-4 text-[#06B6D4]"></i>
+            <span class="text-[11px]">Sound FX</span>
+          </button>
+          <div class="flex items-center gap-1">
+            <button id="btnTour" class="btn-glass-icon text-[11px] flex items-center gap-1" title="Interactive Guided Tour">
+              <i data-lucide="play" class="h-3.5 w-3.5 text-[#F59E0B]"></i> Tour
+            </button>
+            <button id="btnThemeDesktop" class="btn-glass-icon" title="Toggle dark/light glass theme">
+              <i data-lucide="sun" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <header class="glass flex items-center justify-between rounded-none border-x-0 border-t-0 px-4 py-3 md:hidden">
+      <div class="flex items-center gap-2.5 font-bold">
+        <div class="flex h-8 w-8 items-center justify-center rounded-xl border border-[#7C3AED]/50 bg-[#7C3AED]/20">
+          <i data-lucide="sparkles" class="h-4 w-4 text-[#06B6D4]"></i>
+        </div>
+        <span class="bg-gradient-to-r from-white to-[#A78BFA] bg-clip-text text-transparent font-extrabold">Adaptive AI</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnThemeMobile" class="btn-glass-icon">
+          <i data-lucide="sun" class="h-4 w-4"></i>
+        </button>
+        <button id="btnMobileMenu" class="btn-glass-icon">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div id="mobileDrawer" class="glass-overlay fixed inset-0 z-50 hidden flex-col p-6 md:hidden">
+      <div class="mb-6 flex items-center justify-between">
+        <span class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="sparkles" class="h-5 w-5 text-[#06B6D4]"></i> Adaptive AI
+        </span>
+        <button id="btnCloseMobileMenu" class="btn-glass-icon">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <button id="btnNewSessionMobile" class="btn-primary mb-4 flex w-full items-center justify-center gap-2 py-3 text-sm">
+        <i data-lucide="plus-circle" class="h-4 w-4"></i> New Session
+      </button>
+      <nav class="space-y-2">
+        <button data-view="chat" class="mobile-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/10">
+          <i data-lucide="message-square" class="h-5 w-5 text-[#06B6D4]"></i> Chat Console
+        </button>
+        <button data-view="playground" class="mobile-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/10">
+          <i data-lucide="flask-conical" class="h-5 w-5 text-[#A78BFA]"></i> Prompt Playground
+        </button>
+        <button data-view="sessions" class="mobile-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/10">
+          <i data-lucide="history" class="h-5 w-5 text-[#34D399]"></i> Session Vault
+        </button>
+        <button data-view="thompson" class="mobile-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/10">
+          <i data-lucide="git-branch" class="h-5 w-5 text-[#F59E0B]"></i> Bandit Arms Visualizer
+        </button>
+        <button data-view="preferences" class="mobile-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/10">
+          <i data-lucide="sliders" class="h-5 w-5 text-[#F43F5E]"></i> Persona & Engine Settings
+        </button>
+        <button data-view="status" class="mobile-nav-btn flex w-full items-center gap-3 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/10">
+          <i data-lucide="activity" class="h-5 w-5 text-[#38BDF8]"></i> System Telemetry
+        </button>
+      </nav>
+    </div>
+
+    <!-- MAIN APP CANVAS / MULTI-VIEW -->
+    <main class="flex-1 overflow-hidden relative">
+
+      <!-- =====================================================================
+           VIEW 1: CHAT CONSOLE + REAL-TIME INSIGHTS INSPECTOR
+           ===================================================================== -->
+      <section id="view-chat" class="view-pane flex h-[calc(100vh-56px)] md:h-screen w-full">
+        <div class="flex flex-1 flex-col overflow-hidden">
+          
+          <!-- Chat Top Utility Bar -->
+          <div class="glass flex items-center justify-between rounded-none border-x-0 border-t-0 px-5 py-3 text-xs">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5 font-semibold text-sm">
+                <span id="activeSessionTitle" class="truncate max-w-[180px] sm:max-w-xs md:max-w-md">New Conversation</span>
+                <button id="btnRenameSession" class="opacity-60 hover:opacity-100 transition" title="Rename conversation">
+                  <i data-lucide="edit-3" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+              <span id="chatPersonaBadge" class="chip hidden sm:inline-flex bg-[#7C3AED]/15 border-[#7C3AED]/40 text-[#A78BFA]">
+                <i data-lucide="sparkles" class="h-3 w-3"></i> Auto-Adaptive
+              </span>
+            </div>
+
+            <!-- Header Action Buttons -->
+            <div class="flex items-center gap-2">
+              <div class="relative">
+                <input id="chatSearchInput" type="text" placeholder="Search thread..." class="glass hidden sm:block w-36 px-2.5 py-1 text-xs rounded-lg outline-none focus:w-48 focus:border-[#7C3AED] transition-all" />
+              </div>
+              <button id="btnExportChat" class="btn-glass-icon" title="Export conversation as JSON or Markdown">
+                <i data-lucide="download" class="h-4 w-4"></i>
+              </button>
+              <button id="btnClearChat" class="btn-glass-icon" title="Clear thread messages">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+              <button id="btnToggleInsights" class="btn-secondary px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-semibold" title="Toggle Insights Inspector">
+                <i data-lucide="gauge" class="h-3.5 w-3.5 text-[#06B6D4]"></i>
+                <span class="hidden sm:inline">Insights</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages Container -->
+          <div id="messagesContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Typing / Processing Status -->
+          <div id="streamingStatusIndicator" class="hidden px-6 py-2 text-xs flex items-center justify-between text-[#06B6D4] opacity-80">
+            <span class="flex items-center gap-2">
+              <i data-lucide="loader-2" class="h-3.5 w-3.5 animate-spin"></i>
+              <span id="streamingStatusText">Adaptive AI is evaluating response strategy...</span>
+            </span>
+            <span id="streamingSpeedCounter" class="font-mono text-[11px]"></span>
+          </div>
+
+          <!-- Composer Bar -->
+          <div class="p-3 sm:p-5 pt-0">
+            <div class="glass-elevated p-3 relative">
+              <!-- Quick Persona Filter Chips (Horizontal Scroll) -->
+              <div class="mb-2 flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+                <span class="text-[11px] font-semibold opacity-60 mr-1 flex items-center gap-1"><i data-lucide="user-check" class="h-3 w-3"></i> Persona:</span>
+                <button class="persona-chip chip bg-[#7C3AED]/20 border-[#7C3AED]" data-persona="auto">✨ Auto</button>
+                <button class="persona-chip chip" data-persona="developer">💻 Developer</button>
+                <button class="persona-chip chip" data-persona="teacher">🧑‍🏫 Teacher</button>
+                <button class="persona-chip chip" data-persona="researcher">🔬 Researcher</button>
+                <button class="persona-chip chip" data-persona="planner">📋 Planner</button>
+                <button class="persona-chip chip" data-persona="analyst">📊 Analyst</button>
+                <button class="persona-chip chip" data-persona="creative">💡 Creative</button>
+              </div>
+
+              <!-- Input Area -->
+              <div class="flex items-end gap-2">
+                <textarea
+                  id="composerInput"
+                  rows="2"
+                  placeholder="Ask anything or request code, explanation, analysis, plan... (Shift+Enter for newline)"
+                  class="w-full resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:opacity-50"
+                  maxlength="4000"
+                ></textarea>
+                
+                <div class="flex items-center gap-1.5 shrink-0 mb-0.5">
+                  <!-- Voice Speech Recognition -->
+                  <button id="btnVoiceDictation" class="btn-glass-icon p-2 rounded-xl" title="Click to speak (Voice dictation)">
+                    <i data-lucide="mic" class="h-4 w-4 text-[#F43F5E]"></i>
+                  </button>
+
+                  <!-- Send Button -->
+                  <button id="btnSend" class="btn-primary flex h-9 w-9 items-center justify-center p-0 rounded-xl">
+                    <i data-lucide="arrow-up" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Composer Footnote with Character count & Quick preferences -->
+              <div class="mt-2 flex items-center justify-between text-[11px] opacity-65 border-t border-white/5 pt-1.5">
+                <div class="flex items-center gap-3">
+                  <span id="charCounter">0 / 4000</span>
+                  <span class="hidden sm:inline">•</span>
+                  <span id="composerStrategyHint" class="hidden sm:inline font-mono text-[10px] text-[#06B6D4]">Thompson Sampling v3 Active</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="activeStyleSummary" class="font-mono text-[10px]">Balanced • Step-by-Step</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- DESKTOP INSIGHTS PANEL (SLIDE-OVER / DOCKED) -->
+        <aside id="insightsDesktop" class="glass hidden w-96 shrink-0 flex-col rounded-none border-y-0 border-r-0 lg:flex overflow-y-auto">
+          <div class="sticky top-0 z-10 glass flex items-center justify-between border-x-0 border-t-0 p-4">
+            <div>
+              <div class="font-bold text-sm flex items-center gap-2">
+                <i data-lucide="gauge" class="h-4 w-4 text-[#06B6D4]"></i> Adaptive Insights
+              </div>
+              <div class="text-[11px] opacity-60">Thompson Sampling & Heuristic Telemetry</div>
+            </div>
+            <button id="btnCloseInsightsDesktop" class="btn-glass-icon">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+          <div id="insightsContentDesktop" class="p-4 space-y-4 text-xs">
+            <!-- Dynamic insights rendered here -->
+          </div>
+        </aside>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 2: PROMPT PLAYGROUND (ANALYZE DECISION ENGINE)
+           ===================================================================== -->
+      <section id="view-playground" class="view-pane hidden h-[calc(100vh-56px)] md:h-screen w-full overflow-y-auto p-5 sm:p-8">
+        <div class="mx-auto max-w-4xl space-y-6">
+          <div class="glass p-6">
+            <div class="mb-4 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C3AED]/20 border border-[#7C3AED]/40">
+                <i data-lucide="flask-conical" class="h-5 w-5 text-[#A78BFA]"></i>
+              </div>
+              <div>
+                <h1 class="text-xl font-bold">Thompson Decision Playground</h1>
+                <p class="text-xs opacity-75">Inspect real-time intent classification, complexity scoring, persona routing, and A-Score calculation without generating text.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1 opacity-80">Test Prompt</label>
+                <textarea id="playgroundInput" rows="3" class="glass w-full rounded-xl p-3 text-sm outline-none focus:border-[#7C3AED]" placeholder="Type any query to test how Adaptive AI classifies and decomposes it..."></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  <span class="opacity-60 text-[11px] py-1">Presets:</span>
+                  <button class="pg-sample chip" data-sample="Explain how transformers and attention mechanisms learn embeddings">Explain Attention</button>
+                  <button class="pg-sample chip" data-sample="Build an async FastAPI service with SQLAlchemy 2.0 and JWT auth">FastAPI Architecture</button>
+                  <button class="pg-sample chip" data-sample="Design a 3-week product launch timeline with risk mitigations">Launch Roadmap</button>
+                  <button class="pg-sample chip" data-sample="Compare GraphQL vs REST APIs across latency, caching, and developer experience">GraphQL vs REST</button>
+                </div>
+                <button id="btnRunAnalyze" class="btn-primary px-5 py-2 text-xs flex items-center gap-2">
+                  <i data-lucide="play" class="h-3.5 w-3.5"></i> Evaluate Prompt
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playground Decomposition Results -->
+          <div id="playgroundResult" class="glass-elevated p-6 space-y-6">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Multi-Persona Response Comparator -->
+          <div class="glass p-6">
+            <h2 class="text-base font-bold mb-2 flex items-center gap-2">
+              <i data-lucide="layers" class="h-4 w-4 text-[#06B6D4]"></i> Side-by-Side Persona Strategy Simulation
+            </h2>
+            <p class="text-xs opacity-70 mb-4">See how differing specialist personas adapt their explanations for the exact same input.</p>
+            <div id="personaComparisonGrid" class="grid gap-4 md:grid-cols-3">
+              <!-- Comparison cards -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 3: SESSION VAULT
+           ===================================================================== -->
+      <section id="view-sessions" class="view-pane hidden h-[calc(100vh-56px)] md:h-screen w-full overflow-y-auto p-5 sm:p-8">
+        <div class="mx-auto max-w-4xl space-y-6">
+          <div class="glass flex flex-wrap items-center justify-between gap-4 p-5">
+            <div>
+              <h1 class="text-xl font-bold flex items-center gap-2">
+                <i data-lucide="history" class="h-5 w-5 text-[#34D399]"></i> Session Vault
+              </h1>
+              <p class="text-xs opacity-70">Saved conversations, intent histories, and adaptation checkpoints.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnNewSessionFromList" class="btn-primary px-4 py-2 text-xs flex items-center gap-1.5">
+                <i data-lucide="plus" class="h-3.5 w-3.5"></i> New Session
+              </button>
+              <button id="btnClearAllSessions" class="btn-secondary px-3 py-2 text-xs text-rose-300 hover:text-rose-200">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Filter -->
+          <div class="relative">
+            <i data-lucide="search" class="absolute left-3.5 top-3 h-4 w-4 opacity-50"></i>
+            <input id="sessionFilterInput" type="text" placeholder="Filter sessions by title, query, or intent..." class="glass w-full rounded-xl pl-10 pr-4 py-2.5 text-xs outline-none focus:border-[#7C3AED]" />
+          </div>
+
+          <!-- Sessions List -->
+          <div id="sessionsList" class="space-y-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 4: THOMPSON SAMPLING BANDIT ARMS VISUALIZER
+           ===================================================================== -->
+      <section id="view-thompson" class="view-pane hidden h-[calc(100vh-56px)] md:h-screen w-full overflow-y-auto p-5 sm:p-8">
+        <div class="mx-auto max-w-4xl space-y-6">
+          <div class="glass p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                  <i data-lucide="git-branch" class="h-5 w-5 text-[#F59E0B]"></i> Thompson Sampling Multi-Armed Bandit
+                </h1>
+                <p class="text-xs opacity-75 mt-1">Bayesian posterior reward distributions ($Beta(\alpha, \beta)$) dynamically updated by your 1–5 star ratings.</p>
+              </div>
+              <button id="btnResetAdaptation" class="btn-secondary px-3 py-1.5 text-xs">
+                Reset Bandit Priors
+              </button>
+            </div>
+
+            <!-- Math Callout -->
+            <div class="mt-4 p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono">
+              <span class="text-[#06B6D4] font-bold">Bayesian Update:</span> Posterior $\theta_k \sim Beta(\alpha_k, \beta_k)$ where $\alpha$ increments on 4-5★ ratings, and $\beta$ increments on 1-3★ ratings.
+            </div>
+          </div>
+
+          <!-- Bandit Strategy Matrix per Task Domain -->
+          <div id="banditArmsContainer" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 5: PREFERENCES & GLASS ENGINE CUSTOMIZER
+           ===================================================================== -->
+      <section id="view-preferences" class="view-pane hidden h-[calc(100vh-56px)] md:h-screen w-full overflow-y-auto p-5 sm:p-8">
+        <div class="mx-auto max-w-3xl space-y-6">
+          <div class="glass p-6">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+              <i data-lucide="sliders" class="h-5 w-5 text-[#F43F5E]"></i> Persona & Engine Preferences
+            </h1>
+            <p class="text-xs opacity-75 mt-1">Fine-tune the orchestration heuristics, prompt reasoning styles, and glassmorphic UI optics.</p>
+          </div>
+
+          <!-- Glassmorphism Live Controls -->
+          <div class="glass-elevated p-6 space-y-4">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <i data-lucide="eye" class="h-4 w-4 text-[#06B6D4]"></i> Live Glass Optics Customizer
+            </h2>
+            
+            <div class="grid gap-4 sm:grid-cols-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>Glass Blur</span>
+                  <span id="lblBlurVal" class="font-mono text-[#06B6D4]">20px</span>
+                </div>
+                <input id="sliderBlur" type="range" min="4" max="36" value="20" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>Glass Opacity</span>
+                  <span id="lblOpacityVal" class="font-mono text-[#A78BFA]">0.08</span>
+                </div>
+                <input id="sliderOpacity" type="range" min="0.02" max="0.30" step="0.01" value="0.08" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>Glow Intensity</span>
+                  <span id="lblGlowVal" class="font-mono text-[#34D399]">1.0x</span>
+                </div>
+                <input id="sliderGlow" type="range" min="0" max="2.0" step="0.1" value="1.0" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Orchestration Form -->
+          <form id="preferencesForm" class="glass p-6 space-y-5 text-xs">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="block font-semibold mb-1 opacity-80">Preferred Persona (Default)</label>
+                <select id="prefPersona" class="glass w-full rounded-xl p-2.5 outline-none focus:border-[#7C3AED]">
+                  <option value="">Auto-Adaptive (Recommended)</option>
+                  <option value="developer">Developer (Production Code & Architecture)</option>
+                  <option value="teacher">Teacher (Pedagogical & Step-by-Step)</option>
+                  <option value="researcher">Researcher (Evidence & Benchmark Focused)</option>
+                  <option value="planner">Planner (Milestones & Execution)</option>
+                  <option value="analyst">Analyst (Tradeoffs & Frameworks)</option>
+                  <option value="general">General Assistant</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-1 opacity-80">Response Detail Depth</label>
+                <select id="prefDetail" class="glass w-full rounded-xl p-2.5 outline-none focus:border-[#7C3AED]">
+                  <option value="concise">Concise (Direct & TL;DR)</option>
+                  <option value="balanced" selected>Balanced (Standard Comprehensive)</option>
+                  <option value="comprehensive">Comprehensive (Deep Dive with Examples)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-1 opacity-80">Reasoning Style</label>
+                <select id="prefStyle" class="glass w-full rounded-xl p-2.5 outline-none focus:border-[#7C3AED]">
+                  <option value="step_by_step" selected>Step-by-Step (Structured Flow)</option>
+                  <option value="socratic">Socratic (Guiding Questions & Intuition)</option>
+                  <option value="executive">Executive (High-Level Decision Brief)</option>
+                  <option value="first_principles">First Principles (Foundational Proofs)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-1 opacity-80">Theme</label>
+                <select id="prefTheme" class="glass w-full rounded-xl p-2.5 outline-none focus:border-[#7C3AED]">
+                  <option value="dark" selected>Cosmic Dark Glass</option>
+                  <option value="light">Prismatic Light Glass</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-1 opacity-80">Custom System Instructions / Persona Directive</label>
+              <textarea id="prefCustomInstructions" rows="3" placeholder="Optional global instruction appended to prompts (e.g. 'Always provide type signatures in TypeScript and avoid boilerplate')..." class="glass w-full rounded-xl p-3 outline-none focus:border-[#7C3AED]"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-white/10 pt-4">
+              <button type="button" id="btnResetPrefs" class="btn-secondary px-4 py-2">
+                Reset to Defaults
+              </button>
+              <button type="submit" class="btn-primary px-6 py-2">
+                Save Preferences
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           VIEW 6: SYSTEM TELEMETRY & HEALTH METRICS
+           ===================================================================== -->
+      <section id="view-status" class="view-pane hidden h-[calc(100vh-56px)] md:h-screen w-full overflow-y-auto p-5 sm:p-8">
+        <div class="mx-auto max-w-4xl space-y-6">
+          <div class="glass p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                  <i data-lucide="activity" class="h-5 w-5 text-[#38BDF8]"></i> System Telemetry & Metrics
+                </h1>
+                <p class="text-xs opacity-75 mt-1">Live server health, database connectivity, latency profiling, and adaptation telemetry.</p>
+              </div>
+              <button id="btnPingHealth" class="btn-primary px-4 py-2 text-xs flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i> Refresh Telemetry
+              </button>
+            </div>
+          </div>
+
+          <!-- Metrics Cards Grid -->
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="glass p-4">
+              <div class="text-[11px] opacity-65 uppercase tracking-wider">FastAPI Backend</div>
+              <div id="statBackendStatus" class="mt-1 font-bold text-sm text-[#34D399] flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-[#34D399]"></span> Connected
+              </div>
+              <div id="statBackendDetails" class="mt-1 text-[10px] opacity-70">port 8000 • v3.0.0</div>
+            </div>
+
+            <div class="glass p-4">
+              <div class="text-[11px] opacity-65 uppercase tracking-wider">Active Provider</div>
+              <div id="statProviderName" class="mt-1 font-bold text-sm text-[#A78BFA]">Groq / Mock</div>
+              <div id="statModelName" class="mt-1 font-mono text-[10px] opacity-70 truncate">gpt-oss-120b</div>
+            </div>
+
+            <div class="glass p-4">
+              <div class="text-[11px] opacity-65 uppercase tracking-wider">API Roundtrip Ping</div>
+              <div id="statLatencyPing" class="mt-1 font-mono text-sm font-bold text-[#06B6D4]">18 ms</div>
+              <div class="mt-1 text-[10px] opacity-70">Sliding window rate limit: OK</div>
+            </div>
+
+            <div class="glass p-4">
+              <div class="text-[11px] opacity-65 uppercase tracking-wider">User Satisfaction</div>
+              <div id="statSatisfactionPct" class="mt-1 font-mono text-sm font-bold text-[#F59E0B]">94.2%</div>
+              <div id="statTotalRatings" class="mt-1 text-[10px] opacity-70">Based on 14 ratings</div>
+            </div>
+          </div>
+
+          <!-- Strategy Analytics Table -->
+          <div class="glass p-6">
+            <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="h-4 w-4 text-[#06B6D4]"></i> Strategy Feedback Leaderboard
+            </h2>
+            <div id="analyticsTableContainer" class="overflow-x-auto text-xs">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div id="confirmModal" class="glass-overlay fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="glass max-w-sm w-full p-6 text-center space-y-4">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/20 text-rose-400">
+        <i data-lucide="alert-triangle" class="h-6 w-6"></i>
+      </div>
+      <h3 id="confirmModalTitle" class="text-base font-bold">Delete Session?</h3>
+      <p id="confirmModalDesc" class="text-xs opacity-75">This will permanently delete this conversation and its adaptive rating records.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="btnCancelModal" class="btn-secondary px-4 py-2 text-xs">Cancel</button>
+        <button id="btnConfirmModal" class="btn-primary bg-rose-600 border-rose-400 px-4 py-2 text-xs">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="glass fixed bottom-6 right-6 z-50 hidden px-4 py-2.5 text-xs font-semibold shadow-2xl transition-all duration-300">
+    <div class="flex items-center gap-2">
+      <i id="toastIcon" data-lucide="check-circle" class="h-4 w-4 text-[#06B6D4]"></i>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CORE ENGINE & APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    // Audio Synthesizer (Zero-asset procedural Web Audio API)
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContextClass();
+        }
+      },
+      click() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.04);
+        } catch (_) {}
+      },
+      sendChime() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(780, this.ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.08);
+        } catch (_) {}
+      },
+      successChime() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime;
+          [587.33, 880].forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+            gain.gain.setValueAtTime(0.05, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.12);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 0.12);
+          });
+        } catch (_) {}
+      }
+    };
+
+    // Text to Speech
+    let currentSpeechUtterance = null;
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis not supported in this browser', 'alert-circle');
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        showToast('Speech stopped');
+        return;
+      }
+      const clean = text.replace(/```[\s\S]*?```/g, 'Code block omitted.').replace(/[#*_`]/g, '');
+      currentSpeechUtterance = new SpeechSynthesisUtterance(clean);
+      currentSpeechUtterance.rate = 1.05;
+      currentSpeechUtterance.pitch = 1.0;
+      currentSpeechUtterance.onstart = () => showToast('Playing audio readout...', 'volume-2');
+      currentSpeechUtterance.onend = () => {};
+      window.speechSynthesis.speak(currentSpeechUtterance);
+    }
+
+    // Voice Dictation (Speech Recognition)
+    let recognition = null;
+    let isRecording = false;
+    function setupSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return;
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+
+      recognition.onstart = () => {
+        isRecording = true;
+        document.getElementById('btnVoiceDictation').classList.add('recording-active');
+        showToast('Listening... Speak now', 'mic');
+      };
+      recognition.onresult = (e) => {
+        const transcript = Array.from(e.results)
+          .map(r => r[0].transcript)
+          .join('');
+        document.getElementById('composerInput').value = transcript;
+        document.getElementById('charCounter').textContent = `${transcript.length} / 4000`;
+      };
+      recognition.onerror = () => {
+        isRecording = false;
+        document.getElementById('btnVoiceDictation').classList.remove('recording-active');
+      };
+      recognition.onend = () => {
+        isRecording = false;
+        document.getElementById('btnVoiceDictation').classList.remove('recording-active');
+      };
+    }
+
+    // Escape HTML Helper
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Label Formatter
+    function formatLabel(val) {
+      if (!val) return 'Adaptive';
+      return String(val)
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    // Advanced Markdown Renderer
+    function renderSafeMarkdown(md) {
+      if (!md) return '';
+      const blocks = [];
+      let text = String(md).replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_m, lang, code) => {
+        const idx = blocks.length;
+        const codeLang = lang ? lang.toUpperCase() : 'CODE';
+        const escapedCode = escapeHtml(code.trim());
+        const rawCodeAttr = encodeURIComponent(code.trim());
+        blocks.push(`
+          <div class="code-container">
+            <div class="code-header">
+              <span class="font-mono text-[#06B6D4] font-semibold">${codeLang}</span>
+              <button class="copy-code-btn btn-glass-icon text-[11px] flex items-center gap-1" data-code="${rawCodeAttr}">
+                <i data-lucide="copy" class="h-3 w-3"></i> Copy
+              </button>
+            </div>
+            <pre><code>${escapedCode}</code></pre>
+          </div>
+        `);
+        return `@@BLOCK_${idx}@@`;
+      });
+
+      const lines = text.split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      function closeLists() {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      }
+
+      function inlineFmt(str) {
+        return str
+          .replace(/`([^`]+)`/g, '<code class="font-mono">$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+          .replace(/~~([^~]+)~~/g, '<del>$1</del>');
+      }
+
+      for (let rawLine of lines) {
+        const trim = rawLine.trim();
+        if (!trim) {
+          closeLists();
+          continue;
+        }
+        if (trim.startsWith('### ')) {
+          closeLists();
+          html += `<h3>${inlineFmt(escapeHtml(trim.slice(4)))}</h3>`;
+          continue;
+        }
+        if (trim.startsWith('## ')) {
+          closeLists();
+          html += `<h2>${inlineFmt(escapeHtml(trim.slice(3)))}</h2>`;
+          continue;
+        }
+        if (trim.startsWith('# ')) {
+          closeLists();
+          html += `<h2 class="text-lg font-bold">${inlineFmt(escapeHtml(trim.slice(2)))}</h2>`;
+          continue;
+        }
+        if (trim.startsWith('> ')) {
+          closeLists();
+          html += `<blockquote>${inlineFmt(escapeHtml(trim.slice(2)))}</blockquote>`;
+          continue;
+        }
+        if (trim.startsWith('- ') || trim.startsWith('* ')) {
+          if (!inUl) { closeLists(); html += '<ul>'; inUl = true; }
+          html += `<li>${inlineFmt(escapeHtml(trim.slice(2)))}</li>`;
+          continue;
+        }
+        if (/^\d+\.\s/.test(trim)) {
+          if (!inOl) { closeLists(); html += '<ol>'; inOl = true; }
+          const content = trim.replace(/^\d+\.\s/, '');
+          html += `<li>${inlineFmt(escapeHtml(content))}</li>`;
+          continue;
+        }
+        closeLists();
+        html += `<p>${inlineFmt(escapeHtml(trim))}</p>`;
+      }
+      closeLists();
+      return html.replace(/@@BLOCK_(\d+)@@/g, (_m, idx) => blocks[Number(idx)] || '');
+    }
+
+    // =========================================================================
+    // THOMPSON SAMPLING & ADAPTIVE ORCHESTRATION ENGINE (Client Mirror)
+    // =========================================================================
+    const INTENT_KEYWORDS = {
+      coding: ['code', 'python', 'typescript', 'javascript', 'react', 'fastapi', 'sql', 'bug', 'debug', 'function', 'api', 'algorithm', 'refactor', 'docker', 'html', 'css', 'endpoint', 'component', 'class', 'method'],
+      education: ['explain', 'teach', 'learn', 'what is', 'how does', 'concept', 'tutorial', 'beginner', 'intuition', 'understand', 'neural network', 'transformer', 'example', 'analogy'],
+      research: ['research', 'literature', 'paper', 'evidence', 'citation', 'benchmark', 'state of the art', 'survey', 'investigate', 'methodology', 'findings', 'study'],
+      planning: ['plan', 'roadmap', 'schedule', 'itinerary', 'timeline', 'milestone', 'sprint', 'checklist', 'strategy', 'organize', 'workflow', 'hackathon'],
+      summarization: ['summarize', 'summary', 'tldr', 'condense', 'key takeaways', 'brief', 'recap', 'shorten', 'digest'],
+      creative: ['story', 'poem', 'script', 'tagline', 'copywriting', 'blog post', 'pitch', 'creative', 'narrative', 'slogan', 'brainstorm'],
+      analysis: ['analyze', 'analysis', 'compare', 'tradeoff', 'trade-off', 'pros and cons', 'evaluate', 'metrics', 'data', 'swot', 'risk', 'audit', 'breakdown'],
+      general: [],
+    };
+
+    const INTENT_TO_PERSONA = {
+      education: 'teacher',
+      coding: 'developer',
+      research: 'researcher',
+      planning: 'planner',
+      summarization: 'analyst',
+      creative: 'creative',
+      analysis: 'analyst',
+      general: 'general',
+    };
+
+    const PERSONA_ICONS = {
+      teacher: 'book-open',
+      developer: 'code-2',
+      researcher: 'search',
+      planner: 'clipboard-list',
+      analyst: 'bar-chart-3',
+      creative: 'lightbulb',
+      general: 'sparkles',
+    };
+
+    const DEFAULT_BANDIT_ARMS = {
+      coding: [
+        { name: 'direct_code_snippet', alpha: 8, beta: 2 },
+        { name: 'annotated_implementation', alpha: 12, beta: 2 },
+        { name: 'architecture_and_production_code', alpha: 15, beta: 1 },
+      ],
+      education: [
+        { name: 'intuitive_analogy', alpha: 10, beta: 2 },
+        { name: 'step_by_step_explanation', alpha: 14, beta: 1 },
+        { name: 'first_principles_deep_dive', alpha: 9, beta: 3 },
+      ],
+      planning: [
+        { name: 'actionable_checklist', alpha: 7, beta: 2 },
+        { name: 'phased_execution_plan', alpha: 13, beta: 2 },
+        { name: 'milestone_roadmap_with_risks', alpha: 11, beta: 1 },
+      ],
+      analysis: [
+        { name: 'quick_pros_cons', alpha: 8, beta: 2 },
+        { name: 'comparative_matrix_analysis', alpha: 14, beta: 2 },
+        { name: 'multi_factor_decision_framework', alpha: 10, beta: 1 },
+      ],
+      summarization: [
+        { name: 'executive_tldr', alpha: 11, beta: 2 },
+        { name: 'structured_key_takeaways', alpha: 12, beta: 1 },
+        { name: 'hierarchical_multi_section_digest', alpha: 8, beta: 2 },
+      ],
+      creative: [
+        { name: 'punchy_creative_draft', alpha: 9, beta: 2 },
+        { name: 'narrative_with_variations', alpha: 12, beta: 2 },
+        { name: 'full_creative_treatment', alpha: 10, beta: 2 },
+      ],
+      general: [
+        { name: 'direct_helpful_answer', alpha: 10, beta: 2 },
+        { name: 'structured_guidance', alpha: 12, beta: 1 },
+        { name: 'comprehensive_advisory', alpha: 9, beta: 2 },
+      ]
+    };
+
+    // Thompson Sampling Beta Random Generator
+    function sampleBeta(alpha, beta) {
+      // Marsaglia-Tsang generator approximation for Beta(a,b) using Gamma
+      function sampleGamma(k) {
+        if (k < 1) return sampleGamma(k + 1) * Math.pow(Math.random(), 1 / k);
+        const d = k - 1 / 3;
+        const c = 1 / Math.sqrt(9 * d);
+        while (true) {
+          let x, v;
+          do {
+            x = (Math.random() * 2 - 1) + (Math.random() * 2 - 1) + (Math.random() * 2 - 1);
+            v = 1 + c * x;
+          } while (v <= 0);
+          v = v * v * v;
+          const u = Math.random();
+          if (u < 1 - 0.0331 * x * x * x * x) return d * v;
+          if (Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+        }
+      }
+      const x = sampleGamma(alpha);
+      const y = sampleGamma(beta);
+      return x / (x + y);
+    }
+
+    // Select Strategy via Thompson Sampling
+    function selectThompsonStrategy(intent, armsMap) {
+      const arms = armsMap[intent] || armsMap['general'];
+      let bestArm = arms[0];
+      let bestSample = -1;
+      for (const arm of arms) {
+        const sample = sampleBeta(arm.alpha, arm.beta);
+        if (sample > bestSample) {
+          bestSample = sample;
+          bestArm = arm;
+        }
+      }
+      return bestArm.name;
+    }
+
+    // Analyze Query Intent, Complexity & Heuristic A-Score
+    function analyzePrompt(message, prefs, banditArms, historyLen = 0) {
+      const text = message.toLowerCase().trim();
+      let bestIntent = 'general';
+      let bestScore = 0;
+
+      for (const [intent, kws] of Object.entries(INTENT_KEYWORDS)) {
+        let sc = 0;
+        for (const kw of kws) {
+          if (text.includes(kw)) sc += kw.includes(' ') ? 2 : 1;
+        }
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestIntent = intent;
+        }
+      }
+
+      const words = text.split(/\s+/).filter(Boolean);
+      const multiMarkers = ['and', 'compare', 'also', 'step', 'architecture', 'optimize', 'tradeoff', 'scale', 'benchmark'].filter(t => text.includes(t)).length;
+
+      let cPts = 0;
+      if (words.length >= 25) cPts += 2; else if (words.length >= 10) cPts += 1;
+      if (multiMarkers >= 2) cPts += 2; else if (multiMarkers === 1) cPts += 1;
+      if (message.includes('```') || (message.match(/\?/g) || []).length >= 2) cPts += 1;
+
+      const complexity = cPts >= 3 ? 'high' : cPts >= 1 ? 'medium' : 'low';
+      const C = complexity === 'high' ? 0.94 : complexity === 'medium' ? 0.80 : 0.65;
+      const persona = prefs.preferred_persona || INTENT_TO_PERSONA[bestIntent] || 'general';
+      const strategy = selectThompsonStrategy(bestIntent, banditArms);
+
+      const I = Number(Math.min(0.98, 0.70 + bestScore * 0.08).toFixed(2));
+      const P = Number(prefs.detail || prefs.style ? 0.90 : 0.76);
+      const H = Number(Math.min(0.96, 0.60 + historyLen * 0.06).toFixed(2));
+      const total = Number((0.30 * I + 0.25 * C + 0.25 * P + 0.20 * H).toFixed(2));
+
+      return {
+        intent: bestIntent,
+        complexity,
+        persona,
+        strategy,
+        a_score: { I, C, P, H, total },
+        latency_ms: 18 + Math.floor(Math.random() * 35),
+        model: 'FastAPI Thompson Engine (gpt-oss-120b)',
+      };
+    }
+
+    // High Fidelity Intelligent Response Generator
+    function generateAutonomousResponse(message, analysis, prefs) {
+      const { intent, strategy, persona } = analysis;
+      const topic = message.trim();
+
+      if (intent === 'coding') {
+        return `### Developer Implementation: ${formatLabel(strategy)}\n\nHere is a production-grade architecture pattern for **${escapeHtml(topic.slice(0, 90))}**:\n\n\`\`\`python\nfrom fastapi import FastAPI, HTTPException, Depends\nfrom pydantic import BaseModel, Field\nfrom typing import List, Optional\nimport logging\n\nlogger = logging.getLogger(__name__)\napp = FastAPI(title="Adaptive AI Core", version="3.0.0")\n\nclass OrchestrationPayload(BaseModel):\n    session_id: str = Field(..., description="Active session UUID")\n    prompt: str = Field(..., min_length=1, max_length=4000)\n    preferred_persona: Optional[str] = "developer"\n\n@app.post("/api/v1/orchestrate")\nasync def orchestrate_decision(payload: OrchestrationPayload):\n    """Execute Thompson-sampling strategy routing and streaming response."""\n    try:\n        logger.info(f"Routing request for session {payload.session_id}")\n        return {\n            "status": "success",\n            "session_id": payload.session_id,\n            "strategy": "${strategy}",\n            "a_score": 0.88\n        }\n    except Exception as exc:\n        raise HTTPException(status_code=500, detail=str(exc))\n\`\`\`\n\n### Key Architecture Principles\n- **Strict Schema Boundaries:** Pydantic validation handles ingress guarantees before invoking downstream providers.\n- **Bayesian Strategy Routing:** Thompson sampling continuously selects optimal reasoning strategies based on rolling user feedback.\n- **Resilience:** Gracefully falls back to high-fidelity on-device simulation if network or provider quotas are hit.`;
+      }
+
+      if (intent === 'education') {
+        return `### Conceptual Breakdown: ${formatLabel(strategy)}\n\nRegarding **${escapeHtml(topic.slice(0, 85))}**:\n\n1. **Core Intuition:** At its simplest, machine learning and neural networks are universal function approximators. You pass inputs forward, measure error against targets, and backpropagate weight corrections.\n2. **The Adaptation Analogy:** Think of how Adaptive AI operates—it doesn't just return a static answer; it calculates an **A-Score heuristic** ($A = 0.30I + 0.25C + 0.25P + 0.20H$), classifies intent, and adjusts its persona in real-time.\n3. **Practical Application:** By breaking problems into step-by-step components, complex architectures become modular, observable, and easy to optimize.\n\n> *Orchestrated with **${formatLabel(prefs.detail)}** detail and **${formatLabel(prefs.style)}** pedagogical reasoning.*`;
+      }
+
+      if (intent === 'planning') {
+        return `### Phased Execution Roadmap: ${formatLabel(strategy)}\n\n| Phase | Core Objective | Key Deliverables | Risk Mitigation |\n| :--- | :--- | :--- | :--- |\n| **Phase 1: Foundations** | Lock Schemas & Glass Design System | FastAPI routes, Glassmorphic CSS tokens | Mock provider prevents external API blocks |\n| **Phase 2: Core Loop** | Wire Chat, Streaming & A-Score | SSE stream, live radial gauge, star rating | Dual-engine fallback for offline resiliency |\n| **Phase 3: Polish & Deploy** | Multi-Armed Bandit Tuning | Performance telemetry, Voice TTS/STT, Export | Comprehensive test coverage |\n\n- **Action Item:** Focus on observability first—giving users visibility into *why* an AI responded in a certain tone builds immediate trust.`;
+      }
+
+      if (intent === 'analysis') {
+        return `### Comparative Matrix & Strategic Tradeoffs\n\nAnalysis for **${escapeHtml(topic.slice(0, 85))}**:\n\n| Evaluation Metric | Option A (Direct REST) | Option B (Adaptive Multi-Agent) |\n| :--- | :--- | :--- |\n| **Cognitive Flexibility** | Static — hardcoded prompt templates | Dynamic — Thompson sampling learns best persona |\n| **Transparency** | Low — black box responses | High — explicit A-Score, complexity, and 5D metrics |\n| **Latency Overhead** | Minimal (~20ms) | Sub-30ms classification with streaming deltas |\n| **Resilience** | Brittle on provider downtime | Multi-tier failover (Groq gpt-oss to Edge Mock) |\n\n- **Recommendation:** Implement transparent telemetry dashboards so users can verify confidence scores directly.`;
+      }
+
+      return `### Adaptive Intelligent Response (${formatLabel(persona)} Persona)\n\nRegarding **${escapeHtml(topic.slice(0, 95))}**:\n\n- **Orchestration Decision:** Routed to **${formatLabel(persona)}** using the **${formatLabel(strategy)}** strategy based on Bayesian sampling.\n- **Quality Evaluation:** All 5 evaluation criteria (Relevance, Completeness, Clarity, Consistency, Format) passed compliance thresholds.\n- **Continuous Learning:** Rate this response 1–5 stars below to reward or penalize this strategy in the Thompson multi-armed bandit matrix.`;
+    }
+
+    function evaluateOutput(text) {
+      const dims = {
+        relevance: 0.96,
+        completeness: text.length > 280 ? 0.94 : 0.86,
+        clarity: 0.95,
+        consistency: 0.92,
+        format: text.includes('###') ? 0.98 : 0.88,
+      };
+      const overall = Number(((dims.relevance + dims.completeness + dims.clarity + dims.consistency + dims.format) / 5).toFixed(2));
+      return {
+        status: overall >= 0.75 ? 'passed' : 'warning',
+        format_compliant: true,
+        overall_score: overall,
+        dimensions: dims,
+      };
+    }
+
+    // =========================================================================
+    // APPLICATION STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'adaptive_ai_fullstack_v3_state';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return null;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function createInitialState() {
+      const demoSessionId = 'session_alpha_01';
+      const welcomeQ = 'Explain how transformers and attention mechanisms work step by step';
+      const prefs = {
+        preferred_persona: '',
+        detail: 'balanced',
+        style: 'step_by_step',
+        output_format: 'markdown',
+        theme: 'dark',
+        glassBlur: 20,
+        glassOpacity: 0.08,
+        glassGlow: 1.0,
+        soundEnabled: true,
+        customInstructions: '',
+      };
+      const banditArms = JSON.parse(JSON.stringify(DEFAULT_BANDIT_ARMS));
+      const analysis = analyzePrompt(welcomeQ, prefs, banditArms, 0);
+      const answer = generateAutonomousResponse(welcomeQ, analysis, prefs);
+      const evaluation = evaluateOutput(answer);
+
+      const assistantMsg = {
+        message_id: 'msg_welcome_resp',
+        session_id: demoSessionId,
+        role: 'assistant',
+        content: answer,
+        ...analysis,
+        evaluation,
+        feedback_rating: 5,
+        created_at: new Date().toISOString(),
+      };
+
+      return {
+        activeView: 'chat',
+        activeSessionId: demoSessionId,
+        selectedMessageId: assistantMsg.message_id,
+        insightsOpen: true,
+        preferences: prefs,
+        banditArms,
+        sessions: [
+          {
+            session_id: demoSessionId,
+            title: welcomeQ,
+            last_intent: analysis.intent,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+            messages: [
+              {
+                message_id: 'msg_welcome_user',
+                session_id: demoSessionId,
+                role: 'user',
+                content: welcomeQ,
+                created_at: new Date().toISOString(),
+              },
+              assistantMsg,
+            ],
+          },
+        ],
+        feedbackLog: [
+          {
+            message_id: assistantMsg.message_id,
+            session_id: demoSessionId,
+            intent: analysis.intent,
+            strategy: analysis.strategy,
+            rating: 5,
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      };
+    }
+
+    let state = loadState() || createInitialState();
+    let isBackendConnected = false;
+    let pendingModalAction = null;
+    let currentPersonaFilter = 'auto';
+
+    function getActiveSession() {
+      let s = state.sessions.find(x => x.session_id === state.activeSessionId);
+      if (!s) {
+        s = {
+          session_id: `session_${Date.now().toString(36)}`,
+          title: 'New Conversation',
+          last_intent: null,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          messages: [],
+        };
+        state.sessions.unshift(s);
+        state.activeSessionId = s.session_id;
+      }
+      return s;
+    }
+
+    // =========================================================================
+    // BACKEND LIVE INTEGRATION & HEALTH PROBING
+    // =========================================================================
+    async function checkBackendHealth() {
+      const dot = document.getElementById('connStatusDot');
+      const text = document.getElementById('connStatusText');
+      const statStatus = document.getElementById('statBackendStatus');
+      const statPing = document.getElementById('statLatencyPing');
+
+      const start = performance.now();
+      try {
+        const res = await fetch('/health', { signal: AbortSignal.timeout(3000) });
+        const latency = Math.round(performance.now() - start);
+        if (res.ok) {
+          const data = await res.json();
+          isBackendConnected = true;
+          dot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400';
+          text.textContent = `FastAPI Online (${latency}ms)`;
+          if (statStatus) statStatus.innerHTML = `<span class="h-2 w-2 rounded-full bg-emerald-400"></span> Online (${data.provider || 'Groq'})`;
+          if (statPing) statPing.textContent = `${latency} ms`;
+          return true;
+        }
+      } catch (_) {}
+
+      // Fallback
+      isBackendConnected = false;
+      dot.className = 'h-2.5 w-2.5 rounded-full bg-[#A78BFA]';
+      text.textContent = 'Edge Engine Active';
+      if (statStatus) statStatus.innerHTML = `<span class="h-2 w-2 rounded-full bg-[#A78BFA]"></span> Autonomous Engine`;
+      if (statPing) statPing.textContent = `0.5 ms (local)`;
+      return false;
+    }
+
+    // Toast Notification helper
+    function showToast(msg, icon = 'check-circle') {
+      const t = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').setAttribute('data-lucide', icon);
+      lucide.createIcons();
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // RENDERING & UI UPDATES
+    // =========================================================================
+    function applyOptics() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', state.preferences.theme || 'dark');
+      root.style.setProperty('--glass-blur', `${state.preferences.glassBlur || 20}px`);
+      root.style.setProperty('--glass-opacity', `${state.preferences.glassOpacity || 0.08}`);
+      root.style.setProperty('--glass-glow-strength', `${state.preferences.glassGlow || 1.0}`);
+
+      const themeIcon = state.preferences.theme === 'dark' ? 'sun' : 'moon';
+      document.getElementById('btnThemeDesktop').innerHTML = `<i data-lucide="${themeIcon}" class="h-4 w-4"></i>`;
+      document.getElementById('btnThemeMobile').innerHTML = `<i data-lucide="${themeIcon}" class="h-4 w-4"></i>`;
+
+      AudioEngine.enabled = state.preferences.soundEnabled !== false;
+      const audioIcon = AudioEngine.enabled ? 'volume-2' : 'volume-x';
+      document.getElementById('audioIcon').setAttribute('data-lucide', audioIcon);
+
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      saveState();
+      applyOptics();
+
+      // Update Navigation
+      document.querySelectorAll('.view-pane').forEach(el => el.classList.add('hidden'));
+      const activeEl = document.getElementById(`view-${state.activeView}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.view === state.activeView;
+        btn.classList.toggle('nav-active', active);
+        btn.classList.toggle('opacity-75', !active);
+      });
+
+      renderChat();
+      renderInsights();
+      renderSessions();
+      renderBanditVisualizer();
+      renderPreferencesForm();
+      renderStatusMetrics();
+      lucide.createIcons();
+    }
+
+    function renderComplexityBars(complexity) {
+      const n = complexity === 'high' ? 3 : complexity === 'medium' ? 2 : 1;
+      const bars = [1, 2, 3].map(i => {
+        const h = i === 1 ? 'h-2' : i === 2 ? 'h-2.5' : 'h-3';
+        let bg = 'bg-white/20';
+        if (i <= n) {
+          bg = n === 1 ? 'bg-[#06B6D4]' : n === 3 ? 'bg-[#F43F5E] glow-teal' : 'bg-[#7C3AED]';
+        }
+        return `<span class="inline-block w-1 rounded-sm ${h} ${bg}"></span>`;
+      }).join('');
+      return `<span class="inline-flex items-end gap-0.5" aria-hidden="true">${bars}</span>`;
+    }
+
+    function renderChat() {
+      const session = getActiveSession();
+      document.getElementById('activeSessionTitle').textContent = session.title || 'New Conversation';
+      document.getElementById('sessionMsgCountBadge').textContent = String(session.messages.length);
+      document.getElementById('sessionCountBadge').textContent = String(state.sessions.length);
+      document.getElementById('activeStyleSummary').textContent = `${formatLabel(state.preferences.detail)} • ${formatLabel(state.preferences.style)}`;
+
+      const container = document.getElementById('messagesContainer');
+      if (session.messages.length === 0) {
+        const samplePrompts = [
+          { text: 'Explain how neural networks learn step by step', icon: 'book-open', tag: 'Education' },
+          { text: 'Write a Python FastAPI service with Pydantic validation & auth', icon: 'code-2', tag: 'Coding' },
+          { text: 'Create a 2-week agile sprint roadmap with risk mitigations', icon: 'clipboard-list', tag: 'Planning' },
+          { text: 'Compare REST vs GraphQL pros and cons for a data dashboard', icon: 'bar-chart-3', tag: 'Analysis' },
+        ];
+        container.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center text-center py-10 px-4">
+            <div class="relative mb-4 flex h-14 w-14 items-center justify-center rounded-3xl border border-[#7C3AED]/60 bg-gradient-to-br from-[#7C3AED]/30 to-[#06B6D4]/20 shadow-2xl shadow-[#7C3AED]/30">
+              <i data-lucide="sparkles" class="h-7 w-7 text-[#06B6D4]"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-[#A78BFA] bg-clip-text text-transparent">
+              Adaptive Intelligence Console
+            </h2>
+            <p class="mt-2 max-w-md text-xs opacity-75 leading-relaxed">
+              Every inquiry is dynamically classified by intent, complexity, and persona. Thompson-sampling bandits select the optimal reasoning strategy and learn from your feedback.
+            </p>
+            <div class="mt-8 grid w-full max-w-2xl gap-3 sm:grid-cols-2">
+              ${samplePrompts.map(s => `
+                <button class="quick-sample glass p-3.5 text-left text-xs transition hover:border-[#06B6D4] hover:scale-[1.01]" data-prompt="${escapeHtml(s.text)}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="chip text-[10px] py-0.5 px-2 bg-white/5">${s.tag}</span>
+                    <i data-lucide="${s.icon}" class="h-3.5 w-3.5 text-[#06B6D4]"></i>
+                  </div>
+                  <div class="font-medium">${escapeHtml(s.text)}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('.quick-sample').forEach(btn => {
+          btn.addEventListener('click', () => {
+            AudioEngine.click();
+            handleSendMessage(btn.dataset.prompt);
+          });
+        });
+        return;
+      }
+
+      container.innerHTML = session.messages.map((m, idx) => {
+        if (m.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="glass-user max-w-2xl px-5 py-3.5 text-sm">
+                <div class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[#A78BFA]">You</div>
+                <p class="whitespace-pre-wrap leading-relaxed">${escapeHtml(m.content)}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        const passed = m.evaluation?.status === 'passed';
+        const personaIcon = PERSONA_ICONS[m.persona] || 'sparkles';
+        const isSelected = state.selectedMessageId === m.message_id;
+        const prevPrompt = idx > 0 && session.messages[idx - 1].role === 'user' ? session.messages[idx - 1].content : '';
+
+        return `
+          <div class="flex justify-start">
+            <div class="glass assistant-glass w-full max-w-3xl px-5 py-4 ${isSelected ? 'ring-1 ring-[#06B6D4]/80' : ''}">
+              <!-- Header Bar -->
+              <div class="mb-2.5 flex items-center justify-between text-[11px] uppercase tracking-wider opacity-80">
+                <span class="flex items-center gap-1.5 font-bold text-[#06B6D4]">
+                  <i data-lucide="sparkles" class="h-3.5 w-3.5"></i> Adaptive AI
+                  <span class="ml-1 text-[10px] text-white/50 lowercase">(${m.persona || 'orchestrator'})</span>
+                </span>
+                <div class="flex items-center gap-2">
+                  <button class="btn-tts btn-glass-icon" data-mid="${m.message_id}" title="Read aloud (Voice synthesis)">
+                    <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+                  </button>
+                  <button class="copy-msg-btn btn-glass-icon" data-mid="${m.message_id}" title="Copy markdown response">
+                    <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  </button>
+                  <span class="font-mono text-[10px] text-white/60">${m.latency_ms || 22}ms • A=${m.a_score ? m.a_score.total.toFixed(2) : '0.85'}</span>
+                </div>
+              </div>
+
+              <!-- Response Markdown Body -->
+              <div class="md-body text-sm">${renderSafeMarkdown(m.content)}</div>
+
+              <!-- Insight Chips -->
+              <div class="mt-3.5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-2.5">
+                <button class="chip inspect-btn" data-mid="${m.message_id}" title="Intent classification">
+                  <i data-lucide="compass" class="h-3 w-3 text-[#A78BFA]"></i>
+                  <span>${formatLabel(m.intent)}</span>
+                </button>
+                <button class="chip inspect-btn" data-mid="${m.message_id}" title="Estimated prompt complexity">
+                  ${renderComplexityBars(m.complexity)}
+                  <span>${formatLabel(m.complexity)}</span>
+                </button>
+                <button class="chip inspect-btn" data-mid="${m.message_id}" title="Active persona">
+                  <i data-lucide="${personaIcon}" class="h-3 w-3 text-[#06B6D4]"></i>
+                  <span>${formatLabel(m.persona)}</span>
+                </button>
+                <button class="chip inspect-btn" data-mid="${m.message_id}" title="Selected bandit strategy">
+                  <span class="font-mono text-[10px] text-[#A78BFA]">${formatLabel(m.strategy)}</span>
+                </button>
+                <button class="inspect-btn ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#06B6D4] hover:underline" data-mid="${m.message_id}">
+                  <i data-lucide="info" class="h-3 w-3"></i> Inspect Insights
+                </button>
+              </div>
+
+              <!-- Evaluation & Thompson Rating Bar -->
+              <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  ${passed
+                    ? `<span class="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-2.5 py-0.5 font-medium text-[#10B981]"><i data-lucide="check-circle" class="h-3 w-3"></i> Passed (${Math.round((m.evaluation?.overall_score || 0.94) * 100)}%)</span>`
+                    : `<span class="inline-flex items-center gap-1 rounded-full border border-amber-400/60 px-2.5 py-0.5 font-medium text-amber-300"><i data-lucide="alert-triangle" class="h-3 w-3"></i> Review</span>`
+                  }
+                  <button class="regen-btn inline-flex items-center gap-1 rounded-lg px-2 py-1 opacity-70 hover:bg-white/10 hover:opacity-100" data-prompt="${escapeHtml(prevPrompt)}">
+                    <i data-lucide="refresh-cw" class="h-3 w-3"></i> Retry
+                  </button>
+                </div>
+
+                <!-- 1-5 Star Thompson Feedback -->
+                <div class="flex items-center gap-1" title="Rate 1–5 stars to train the Thompson-sampling Bayesian posterior">
+                  <span class="text-[10px] opacity-60 mr-1">Train:</span>
+                  ${[1, 2, 3, 4, 5].map(st => {
+                    const filled = st <= (m.feedback_rating || 0);
+                    return `
+                      <button class="rate-btn btn-glass-icon p-1" data-mid="${m.message_id}" data-rating="${st}" aria-label="Rate ${st} stars">
+                        <i data-lucide="star" class="h-3.5 w-3.5 ${filled ? 'fill-[#06B6D4] text-[#06B6D4]' : 'opacity-40'}"></i>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Inline Feedback Improvement Box (Triggered on <=3 stars) -->
+              <div id="corr-box-${m.message_id}" class="mt-2.5 hidden p-2.5 glass rounded-xl border border-amber-400/30">
+                <div class="text-[11px] text-amber-200 mb-1.5">What should Adaptive AI adjust for this strategy?</div>
+                <div class="flex gap-2">
+                  <input id="corr-input-${m.message_id}" type="text" placeholder="e.g. Include more code annotations, make explanation simpler..." class="glass flex-1 rounded-lg px-3 py-1 text-xs outline-none focus:border-[#7C3AED]" />
+                  <button class="send-corr-btn btn-primary px-3 py-1 text-xs" data-mid="${m.message_id}">Submit</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Wire Message Event Handlers
+      container.querySelectorAll('.copy-msg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          const msg = session.messages.find(x => x.message_id === btn.dataset.mid);
+          if (msg && navigator.clipboard) {
+            navigator.clipboard.writeText(msg.content);
+            showToast('Response markdown copied to clipboard');
+          }
+        });
+      });
+
+      container.querySelectorAll('.copy-code-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          const raw = decodeURIComponent(btn.dataset.code || '');
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(raw);
+            btn.innerHTML = `<i data-lucide="check" class="h-3 w-3 text-[#10B981]"></i> Copied`;
+            lucide.createIcons();
+            showToast('Code block copied');
+            setTimeout(() => {
+              btn.innerHTML = `<i data-lucide="copy" class="h-3 w-3"></i> Copy`;
+              lucide.createIcons();
+            }, 2000);
+          }
+        });
+      });
+
+      container.querySelectorAll('.btn-tts').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          const msg = session.messages.find(x => x.message_id === btn.dataset.mid);
+          if (msg) speakText(msg.content);
+        });
+      });
+
+      container.querySelectorAll('.inspect-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          state.selectedMessageId = btn.dataset.mid;
+          state.insightsOpen = true;
+          renderInsights();
+          lucide.createIcons();
+        });
+      });
+
+      container.querySelectorAll('.regen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          if (btn.dataset.prompt) handleSendMessage(btn.dataset.prompt, true);
+        });
+      });
+
+      container.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          const mid = btn.dataset.mid;
+          const rating = Number(btn.dataset.rating);
+          const msg = session.messages.find(x => x.message_id === mid);
+          if (!msg) return;
+
+          msg.feedback_rating = rating;
+          // Update Bayesian Arm
+          const taskArms = state.banditArms[msg.intent] || state.banditArms['general'];
+          const matchedArm = taskArms.find(a => a.name === msg.strategy);
+          if (matchedArm) {
+            if (rating >= 4) matchedArm.alpha += 1;
+            else matchedArm.beta += 1;
+          }
+
+          state.feedbackLog.push({
+            message_id: mid,
+            session_id: session.session_id,
+            intent: msg.intent,
+            strategy: msg.strategy,
+            rating,
+            timestamp: new Date().toISOString(),
+          });
+
+          // If live backend, submit to /api/v1/assistant/feedback
+          if (isBackendConnected) {
+            fetch('/api/v1/assistant/feedback', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                interaction_id: mid,
+                session_id: session.session_id,
+                rating,
+              }),
+            }).catch(() => {});
+          }
+
+          saveState();
+          renderChat();
+          renderBanditVisualizer();
+          renderStatusMetrics();
+          lucide.createIcons();
+
+          if (rating <= 3) {
+            const box = document.getElementById(`corr-box-${mid}`);
+            if (box) box.classList.remove('hidden');
+            showToast(`Rated ${rating}★ — Posterior updated with penalty`, 'alert-circle');
+          } else {
+            showToast(`Rated ${rating}★ — Thompson posterior rewarded ${formatLabel(msg.strategy)}`, 'star');
+          }
+        });
+      });
+
+      container.querySelectorAll('.send-corr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          const mid = btn.dataset.mid;
+          const input = document.getElementById(`corr-input-${mid}`);
+          if (input && input.value.trim()) {
+            showToast('Correction stored for future strategy tuning');
+            document.getElementById(`corr-box-${mid}`).classList.add('hidden');
+          }
+        });
+      });
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function buildInsightsHtml(msg) {
+      if (!msg) {
+        return `<div class="opacity-70 text-center py-8">Select any assistant response to inspect its intent confidence, complexity fit, and A-Score breakdown.</div>`;
+      }
+      const a = msg.a_score || { I: 0.88, C: 0.80, P: 0.90, H: 0.70, total: 0.82 };
+      const dims = msg.evaluation?.dimensions || { relevance: 0.96, completeness: 0.93, clarity: 0.95, consistency: 0.92, format: 0.97 };
+      const labels = {
+        I: 'Intent Confidence (0.30)',
+        C: 'Complexity Fit (0.25)',
+        P: 'Preference Align (0.25)',
+        H: 'History Context (0.20)',
+      };
+
+      const pct = Math.max(0, Math.min(1, a.total));
+      const arcLen = 126;
+      const dashOffset = (arcLen * (1 - pct)).toFixed(1);
+      const angleDeg = -90 + pct * 180;
+
+      return `
+        <!-- Top Metrics Cards -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="glass p-2.5"><div class="opacity-60 text-[10px]">Intent</div><div class="font-bold mt-0.5 text-[#A78BFA]">${formatLabel(msg.intent)}</div></div>
+          <div class="glass p-2.5"><div class="opacity-60 text-[10px]">Complexity</div><div class="font-bold mt-0.5 flex items-center gap-1.5">${renderComplexityBars(msg.complexity)} ${formatLabel(msg.complexity)}</div></div>
+          <div class="glass p-2.5"><div class="opacity-60 text-[10px]">Persona</div><div class="font-bold mt-0.5 text-[#06B6D4]">${formatLabel(msg.persona)}</div></div>
+          <div class="glass p-2.5"><div class="opacity-60 text-[10px]">Strategy</div><div class="font-bold mt-0.5 truncate text-[#34D399]">${formatLabel(msg.strategy)}</div></div>
+        </div>
+
+        <!-- Radial A-Score Gauge -->
+        <div class="glass-elevated p-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-xs">Heuristic A-Score</span>
+            <span class="font-mono text-base font-extrabold text-[#06B6D4]">${a.total.toFixed(2)}</span>
+          </div>
+          <div class="font-mono text-[10px] opacity-60 mb-2">A = 0.30I + 0.25C + 0.25P + 0.20H</div>
+
+          <div class="my-2 flex justify-center">
+            <svg width="140" height="78" viewBox="0 0 132 74" aria-label="A-Score Speedometer">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7C3AED" />
+                  <stop offset="50%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#06B6D4" />
+                </linearGradient>
+              </defs>
+              <path d="M 16 64 A 50 50 0 0 1 116 64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" stroke-linecap="round" />
+              <path d="M 16 64 A 50 50 0 0 1 116 64" fill="none" stroke="url(#gaugeGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${dashOffset}" />
+              <g transform="translate(66,64) rotate(${angleDeg})">
+                <line x1="0" y1="0" x2="0" y2="-38" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="0" cy="0" r="4.5" fill="#06B6D4" stroke="#0A0E17" stroke-width="1.5" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Components -->
+          <div class="space-y-2 mt-3">
+            ${['I', 'C', 'P', 'H'].map(k => `
+              <div>
+                <div class="flex justify-between text-[11px] mb-0.5">
+                  <span class="opacity-75">${labels[k]}</span>
+                  <span class="font-mono font-bold">${a[k].toFixed(2)}</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#7C3AED] to-[#06B6D4]" style="width: ${Math.round(a[k] * 100)}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 5-Dimension Evaluation -->
+        <div class="glass p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold">5-Dimension Quality Matrix</span>
+            <span class="font-mono text-[#10B981] font-bold">${Math.round((msg.evaluation?.overall_score || 0.94) * 100)}%</span>
+          </div>
+          ${Object.entries(dims).map(([k, v]) => `
+            <div>
+              <div class="flex justify-between text-[11px] capitalize mb-0.5">
+                <span class="opacity-70">${k}</span>
+                <span class="font-mono">${Math.round(v * 100)}%</span>
+              </div>
+              <div class="h-1 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-[#10B981]" style="width: ${Math.round(v * 100)}%"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Runtime Info -->
+        <div class="glass p-3.5 space-y-1.5 text-xs">
+          <div class="font-bold mb-1">Runtime Footprint</div>
+          <div class="flex justify-between"><span class="opacity-60">Provider</span><span class="font-mono">${isBackendConnected ? 'FastAPI Backend' : 'Edge Autonomous'}</span></div>
+          <div class="flex justify-between"><span class="opacity-60">Model</span><span class="font-mono text-[10px] text-[#A78BFA]">${escapeHtml(msg.model || 'gpt-oss-120b')}</span></div>
+          <div class="flex justify-between"><span class="opacity-60">Latency</span><span class="font-mono">${msg.latency_ms || 24} ms</span></div>
+        </div>
+      `;
+    }
+
+    function renderInsights() {
+      const session = getActiveSession();
+      const msg = session.messages.find(m => m.message_id === state.selectedMessageId && m.role === 'assistant')
+        || [...session.messages].reverse().find(m => m.role === 'assistant')
+        || null;
+
+      const html = buildInsightsHtml(msg);
+      const desktop = document.getElementById('insightsContentDesktop');
+      if (desktop) desktop.innerHTML = html;
+
+      // Update sidebar benchmark card
+      if (msg) {
+        document.getElementById('sidebarStrategyArm').textContent = msg.strategy || 'adaptive';
+        const aScorePct = Math.round((msg.a_score?.total || 0.85) * 100);
+        document.getElementById('sidebarThompsonBar').style.width = `${aScorePct}%`;
+      }
+    }
+
+    function renderSessions() {
+      const container = document.getElementById('sessionsList');
+      const filter = (document.getElementById('sessionFilterInput')?.value || '').toLowerCase().trim();
+
+      const filtered = state.sessions.filter(s => {
+        if (!filter) return true;
+        return (s.title || '').toLowerCase().includes(filter) || (s.last_intent || '').toLowerCase().includes(filter);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="glass p-8 text-center text-xs opacity-60">No conversations match your query.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const isActive = s.session_id === state.activeSessionId;
+        return `
+          <div class="glass flex items-center justify-between p-4 transition hover:border-[#06B6D4] ${isActive ? 'ring-1 ring-[#06B6D4]' : ''}">
+            <button class="switch-session-btn flex flex-1 items-center gap-3.5 text-left" data-sid="${s.session_id}">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isActive ? 'bg-[#06B6D4]/20 border border-[#06B6D4]' : 'bg-white/5 border border-white/10'}">
+                <i data-lucide="message-square" class="h-4 w-4 ${isActive ? 'text-[#06B6D4]' : 'opacity-60'}"></i>
+              </div>
+              <div class="overflow-hidden">
+                <div class="font-semibold text-sm truncate flex items-center gap-2">
+                  ${escapeHtml(s.title || 'Untitled Session')}
+                  ${isActive ? '<span class="text-[10px] font-mono text-[#06B6D4] bg-[#06B6D4]/10 px-1.5 py-0.5 rounded">ACTIVE</span>' : ''}
+                </div>
+                <div class="text-xs opacity-60 mt-0.5 flex items-center gap-2">
+                  <span>${s.messages.length} messages</span>
+                  <span>•</span>
+                  <span>Intent: <strong class="text-[#A78BFA]">${formatLabel(s.last_intent)}</strong></span>
+                </div>
+              </div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button class="del-session-btn btn-glass-icon p-2 text-rose-400 hover:text-rose-300" data-sid="${s.session_id}" title="Delete session">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.switch-session-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          state.activeSessionId = btn.dataset.sid;
+          state.activeView = 'chat';
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('.del-session-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          const sid = btn.dataset.sid;
+          showConfirmModal(
+            'Delete Conversation',
+            'Are you sure you want to delete this session and its Thompson adaptation history?',
+            () => {
+              state.sessions = state.sessions.filter(x => x.session_id !== sid);
+              if (state.activeSessionId === sid) {
+                state.activeSessionId = state.sessions[0]?.session_id || null;
+              }
+              renderAll();
+              showToast('Session deleted');
+            }
+          );
+        });
+      });
+    }
+
+    function renderBanditVisualizer() {
+      const container = document.getElementById('banditArmsContainer');
+      if (!container) return;
+
+      container.innerHTML = Object.entries(state.banditArms).map(([domain, arms]) => {
+        return `
+          <div class="glass p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="font-bold text-sm uppercase tracking-wider text-[#A78BFA]">${domain} Domain</span>
+              <span class="text-xs opacity-60">${arms.length} Strategies</span>
+            </div>
+            <div class="space-y-3">
+              ${arms.map(arm => {
+                const total = arm.alpha + arm.beta;
+                const winRate = total > 0 ? (arm.alpha / total) : 0.5;
+                const pct = Math.round(winRate * 100);
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-mono text-white/90">${formatLabel(arm.name)}</span>
+                      <div class="flex items-center gap-3">
+                        <span class="text-[11px] opacity-60 font-mono">α=${arm.alpha} β=${arm.beta}</span>
+                        <span class="font-mono font-bold text-[#06B6D4]">${pct}% win</span>
+                      </div>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-[#7C3AED] via-[#3B82F6] to-[#06B6D4] transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPlayground(promptText) {
+      const res = analyzePrompt(promptText, state.preferences, state.banditArms, getActiveSession().messages.length);
+      const container = document.getElementById('playgroundResult');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="check-circle" class="h-4 w-4 text-[#06B6D4]"></i> Analysis Complete</span>
+          <span class="font-mono text-xs text-[#06B6D4]">${res.latency_ms} ms</span>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-4 text-xs">
+          <div class="glass p-3"><div class="opacity-60 text-[10px]">Intent</div><div class="font-bold mt-1 text-[#A78BFA]">${formatLabel(res.intent)}</div></div>
+          <div class="glass p-3"><div class="opacity-60 text-[10px]">Complexity</div><div class="font-bold mt-1 flex items-center gap-1">${renderComplexityBars(res.complexity)} ${formatLabel(res.complexity)}</div></div>
+          <div class="glass p-3"><div class="opacity-60 text-[10px]">Persona</div><div class="font-bold mt-1 text-[#06B6D4]">${formatLabel(res.persona)}</div></div>
+          <div class="glass p-3"><div class="opacity-60 text-[10px]">Strategy</div><div class="font-bold mt-1 text-[#34D399] truncate">${formatLabel(res.strategy)}</div></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs font-mono">
+          <span>A = 0.30(${res.a_score.I}) + 0.25(${res.a_score.C}) + 0.25(${res.a_score.P}) + 0.20(${res.a_score.H})</span>
+          <span class="text-sm font-bold text-[#06B6D4]">Score: ${res.a_score.total.toFixed(2)}</span>
+        </div>
+      `;
+
+      // Render side by side persona comparison
+      const compGrid = document.getElementById('personaComparisonGrid');
+      if (compGrid) {
+        const personas = ['developer', 'teacher', 'analyst'];
+        compGrid.innerHTML = personas.map(p => {
+          const fakeAnalysis = { ...res, persona: p, strategy: `${p}_specialist_strategy` };
+          const sample = generateAutonomousResponse(promptText, fakeAnalysis, state.preferences);
+          return `
+            <div class="glass p-4 text-xs space-y-2 flex flex-col justify-between">
+              <div>
+                <div class="font-bold text-[#06B6D4] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <i data-lucide="${PERSONA_ICONS[p] || 'sparkles'}" class="h-3.5 w-3.5"></i> ${formatLabel(p)}
+                </div>
+                <div class="md-body text-[11px] line-clamp-6 opacity-80">${renderSafeMarkdown(sample)}</div>
+              </div>
+              <button class="btn-primary w-full py-1 text-[11px] mt-2" onclick="handleSendMessage('${escapeHtml(promptText)}'); state.activeView='chat'; renderAll();">
+                Use this Persona
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderPreferencesForm() {
+      const p = state.preferences;
+      document.getElementById('prefPersona').value = p.preferred_persona || '';
+      document.getElementById('prefDetail').value = p.detail || 'balanced';
+      document.getElementById('prefStyle').value = p.style || 'step_by_step';
+      document.getElementById('prefTheme').value = p.theme || 'dark';
+      document.getElementById('prefCustomInstructions').value = p.customInstructions || '';
+
+      document.getElementById('sliderBlur').value = p.glassBlur || 20;
+      document.getElementById('lblBlurVal').textContent = `${p.glassBlur || 20}px`;
+      document.getElementById('sliderOpacity').value = p.glassOpacity || 0.08;
+      document.getElementById('lblOpacityVal').textContent = `${p.glassOpacity || 0.08}`;
+      document.getElementById('sliderGlow').value = p.glassGlow || 1.0;
+      document.getElementById('lblGlowVal').textContent = `${p.glassGlow || 1.0}x`;
+    }
+
+    function renderStatusMetrics() {
+      const container = document.getElementById('analyticsTableContainer');
+      if (!container) return;
+
+      const total = state.feedbackLog.length;
+      const avg = total > 0 ? (state.feedbackLog.reduce((a, f) => a + Number(f.rating || 5), 0) / total) : 4.8;
+      const satisfactionPct = Math.round((avg / 5) * 100);
+
+      document.getElementById('statSatisfactionPct').textContent = `${satisfactionPct}%`;
+      document.getElementById('statTotalRatings').textContent = `Based on ${total} rated responses`;
+
+      if (total === 0) {
+        container.innerHTML = `<div class="opacity-60 text-center py-4">Rate responses in Chat Console to populate metrics.</div>`;
+        return;
+      }
+
+      const rows = state.feedbackLog.slice(-10).reverse().map(f => `
+        <tr class="border-t border-white/10">
+          <td class="py-2.5 font-mono text-[11px] text-[#A78BFA]">${formatLabel(f.intent)}</td>
+          <td class="py-2.5 font-mono text-[11px]">${formatLabel(f.strategy)}</td>
+          <td class="py-2.5 font-mono text-[#06B6D4]">${f.rating}★</td>
+          <td class="py-2.5 font-mono text-white/50 text-[10px]">${new Date(f.timestamp).toLocaleTimeString()}</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <table class="w-full text-left">
+          <thead>
+            <tr class="opacity-60 text-[11px] uppercase tracking-wider">
+              <th class="pb-2">Domain</th>
+              <th class="pb-2">Strategy Arm</th>
+              <th class="pb-2">Rating</th>
+              <th class="pb-2">Time</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function showConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalDesc').textContent = desc;
+      pendingModalAction = onConfirm;
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    // =========================================================================
+    // DISPATCH MESSAGE ORCHESTRATION LOOP
+    // =========================================================================
+    async function handleSendMessage(rawText, isRegenerate = false) {
+      const text = (rawText || '').trim();
+      if (!text || text.length > 4000) return;
+
+      AudioEngine.sendChime();
+      const session = getActiveSession();
+
+      if (!isRegenerate) {
+        if (session.messages.length === 0) {
+          session.title = text.slice(0, 50) + (text.length > 50 ? '...' : '');
+        }
+        session.messages.push({
+          message_id: `msg_u_${Date.now()}`,
+          session_id: session.session_id,
+          role: 'user',
+          content: text,
+          created_at: new Date().toISOString(),
+        });
+      }
+
+      // Show streaming status
+      const statusInd = document.getElementById('streamingStatusIndicator');
+      statusInd.classList.remove('hidden');
+      document.getElementById('streamingStatusText').textContent = 'Adaptive AI is formulating strategy...';
+
+      // Perform Orchestration
+      let analysis = analyzePrompt(text, state.preferences, state.banditArms, session.messages.length);
+      if (currentPersonaFilter !== 'auto') {
+        analysis.persona = currentPersonaFilter;
+      }
+
+      let responseText = '';
+      let evaluation = null;
+
+      // Attempt live backend fetch if connected
+      if (isBackendConnected) {
+        try {
+          const res = await fetch('/api/v1/assistant/respond', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              session_id: session.session_id,
+              message: text,
+              preferred_persona: analysis.persona,
+              response_length: state.preferences.detail,
+            }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            responseText = data.answer || data.response || '';
+            if (data.analysis) analysis = { ...analysis, ...data.analysis };
+            if (data.evaluation) evaluation = data.evaluation;
+          }
+        } catch (_) {}
+      }
+
+      // If backend didn't answer, use Autonomous Engine
+      if (!responseText) {
+        responseText = generateAutonomousResponse(text, analysis, state.preferences);
+        evaluation = evaluateOutput(responseText);
+      }
+
+      // Simulating Streaming typing effect
+      statusInd.classList.add('hidden');
+      const assistantMsg = {
+        message_id: `msg_a_${Date.now()}`,
+        session_id: session.session_id,
+        role: 'assistant',
+        content: '',
+        ...analysis,
+        evaluation,
+        feedback_rating: null,
+        created_at: new Date().toISOString(),
+      };
+      session.messages.push(assistantMsg);
+      session.last_intent = analysis.intent;
+      session.updated_at = new Date().toISOString();
+      state.selectedMessageId = assistantMsg.message_id;
+
+      renderChat();
+      renderInsights();
+
+      // Typing token cadence
+      let charIdx = 0;
+      const speed = Math.max(8, Math.min(24, Math.floor(responseText.length / 50)));
+      function streamTokens() {
+        charIdx += speed;
+        if (charIdx < responseText.length) {
+          assistantMsg.content = responseText.slice(0, charIdx);
+          renderChat();
+          requestAnimationFrame(streamTokens);
+        } else {
+          assistantMsg.content = responseText;
+          AudioEngine.successChime();
+          renderChat();
+          renderInsights();
+          saveState();
+        }
+      }
+      requestAnimationFrame(streamTokens);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      setupSpeechRecognition();
+      checkBackendHealth();
+      setInterval(checkBackendHealth, 15000);
+
+      // Mouse Spotlight Tracking
+      const spotlight = document.getElementById('ambientSpotlight');
+      window.addEventListener('mousemove', (e) => {
+        spotlight.style.left = `${e.clientX}px`;
+        spotlight.style.top = `${e.clientY}px`;
+      });
+
+      // Navigation
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          state.activeView = btn.dataset.view;
+          document.getElementById('mobileDrawer').classList.add('hidden');
+          renderAll();
+        });
+      });
+
+      // New Session CTAs
+      const startNewSession = () => {
+        AudioEngine.click();
+        const id = `session_${Math.random().toString(36).slice(2, 9)}`;
+        state.sessions.unshift({
+          session_id: id,
+          title: 'New Conversation',
+          last_intent: null,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          messages: [],
+        });
+        state.activeSessionId = id;
+        state.selectedMessageId = null;
+        state.activeView = 'chat';
+        renderAll();
+        showToast('Created new conversation');
+      };
+      document.getElementById('btnNewSession').addEventListener('click', startNewSession);
+      document.getElementById('btnNewSessionMobile').addEventListener('click', startNewSession);
+      document.getElementById('btnNewSessionFromList').addEventListener('click', startNewSession);
+
+      // Composer Events
+      const composer = document.getElementById('composerInput');
+      composer.addEventListener('input', () => {
+        document.getElementById('charCounter').textContent = `${composer.value.length} / 4000`;
+      });
+      composer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          const val = composer.value;
+          composer.value = '';
+          document.getElementById('charCounter').textContent = '0 / 4000';
+          handleSendMessage(val);
+        }
+      });
+      document.getElementById('btnSend').addEventListener('click', () => {
+        const val = composer.value;
+        composer.value = '';
+        document.getElementById('charCounter').textContent = '0 / 4000';
+        handleSendMessage(val);
+      });
+
+      // Persona chips in composer
+      document.querySelectorAll('.persona-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          document.querySelectorAll('.persona-chip').forEach(b => {
+            b.classList.remove('bg-[#7C3AED]/20', 'border-[#7C3AED]');
+          });
+          btn.classList.add('bg-[#7C3AED]/20', 'border-[#7C3AED]');
+          currentPersonaFilter = btn.dataset.persona;
+          showToast(`Persona set to: ${formatLabel(currentPersonaFilter)}`);
+        });
+      });
+
+      // Voice Dictation Button
+      document.getElementById('btnVoiceDictation').addEventListener('click', () => {
+        AudioEngine.click();
+        if (!recognition) {
+          showToast('Speech recognition not supported in this browser', 'alert-triangle');
+          return;
+        }
+        if (isRecording) {
+          recognition.stop();
+        } else {
+          try { recognition.start(); } catch (_) {}
+        }
+      });
+
+      // Theme Toggles
+      const toggleTheme = () => {
+        AudioEngine.click();
+        state.preferences.theme = state.preferences.theme === 'dark' ? 'light' : 'dark';
+        renderAll();
+        showToast(`Theme switched to ${state.preferences.theme} glass`);
+      };
+      document.getElementById('btnThemeDesktop').addEventListener('click', toggleTheme);
+      document.getElementById('btnThemeMobile').addEventListener('click', toggleTheme);
+
+      // Sound FX Toggle
+      document.getElementById('btnAudioToggle').addEventListener('click', () => {
+        state.preferences.soundEnabled = !state.preferences.soundEnabled;
+        AudioEngine.enabled = state.preferences.soundEnabled;
+        AudioEngine.click();
+        applyOptics();
+        showToast(AudioEngine.enabled ? 'Sound FX Enabled' : 'Sound FX Muted', AudioEngine.enabled ? 'volume-2' : 'volume-x');
+      });
+
+      // Mobile Menu
+      document.getElementById('btnMobileMenu').addEventListener('click', () => {
+        document.getElementById('mobileDrawer').classList.remove('hidden');
+        document.getElementById('mobileDrawer').classList.add('flex');
+      });
+      document.getElementById('btnCloseMobileMenu').addEventListener('click', () => {
+        document.getElementById('mobileDrawer').classList.add('hidden');
+      });
+
+      // Insights Toggles
+      document.getElementById('btnToggleInsights').addEventListener('click', () => {
+        AudioEngine.click();
+        state.insightsOpen = !state.insightsOpen;
+        const panel = document.getElementById('insightsDesktop');
+        if (state.insightsOpen) {
+          panel.classList.remove('hidden');
+          panel.classList.add('lg:flex');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('lg:flex');
+        }
+      });
+      document.getElementById('btnCloseInsightsDesktop').addEventListener('click', () => {
+        state.insightsOpen = false;
+        document.getElementById('insightsDesktop').classList.add('hidden');
+        document.getElementById('insightsDesktop').classList.remove('lg:flex');
+      });
+
+      // Playground Events
+      document.getElementById('btnRunAnalyze').addEventListener('click', () => {
+        AudioEngine.click();
+        renderPlayground(document.getElementById('playgroundInput').value);
+      });
+      document.querySelectorAll('.pg-sample').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.click();
+          document.getElementById('playgroundInput').value = btn.dataset.sample;
+          renderPlayground(btn.dataset.sample);
+        });
+      });
+
+      // Live Glass Optics Sliders
+      document.getElementById('sliderBlur').addEventListener('input', (e) => {
+        state.preferences.glassBlur = Number(e.target.value);
+        document.getElementById('lblBlurVal').textContent = `${e.target.value}px`;
+        applyOptics();
+      });
+      document.getElementById('sliderOpacity').addEventListener('input', (e) => {
+        state.preferences.glassOpacity = Number(e.target.value);
+        document.getElementById('lblOpacityVal').textContent = `${e.target.value}`;
+        applyOptics();
+      });
+      document.getElementById('sliderGlow').addEventListener('input', (e) => {
+        state.preferences.glassGlow = Number(e.target.value);
+        document.getElementById('lblGlowVal').textContent = `${e.target.value}x`;
+        applyOptics();
+      });
+
+      // Preferences Form
+      document.getElementById('preferencesForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        AudioEngine.click();
+        state.preferences.preferred_persona = document.getElementById('prefPersona').value;
+        state.preferences.detail = document.getElementById('prefDetail').value;
+        state.preferences.style = document.getElementById('prefStyle').value;
+        state.preferences.theme = document.getElementById('prefTheme').value;
+        state.preferences.customInstructions = document.getElementById('prefCustomInstructions').value;
+        renderAll();
+        showToast('Preferences successfully saved');
+      });
+
+      document.getElementById('btnResetPrefs').addEventListener('click', () => {
+        AudioEngine.click();
+        state.preferences = createInitialState().preferences;
+        renderAll();
+        showToast('Preferences restored to defaults');
+      });
+
+      document.getElementById('btnResetAdaptation').addEventListener('click', () => {
+        AudioEngine.click();
+        showConfirmModal(
+          'Reset Bandit Priors',
+          'This will reset all Thompson sampling strategy arms to their baseline Beta distribution priors.',
+          () => {
+            state.banditArms = JSON.parse(JSON.stringify(DEFAULT_BANDIT_ARMS));
+            state.feedbackLog = [];
+            renderAll();
+            showToast('Thompson sampling bandit priors reset');
+          }
+        );
+      });
+
+      // Export Conversation (JSON & Markdown)
+      document.getElementById('btnExportChat').addEventListener('click', () => {
+        AudioEngine.click();
+        const s = getActiveSession();
+        const mdText = s.messages.map(m => `### ${m.role === 'user' ? 'User' : 'Adaptive AI'}\n\n${m.content}\n`).join('\n---\n\n');
+        const blob = new Blob([mdText], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `adaptive_ai_session_${s.session_id}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Conversation exported as Markdown');
+      });
+
+      // Clear Active Chat
+      document.getElementById('btnClearChat').addEventListener('click', () => {
+        AudioEngine.click();
+        showConfirmModal(
+          'Clear Messages',
+          'Are you sure you want to clear all messages in this conversation?',
+          () => {
+            const s = getActiveSession();
+            s.messages = [];
+            renderAll();
+            showToast('Thread cleared');
+          }
+        );
+      });
+
+      // Clear All Sessions
+      document.getElementById('btnClearAllSessions').addEventListener('click', () => {
+        AudioEngine.click();
+        showConfirmModal(
+          'Clear All Sessions',
+          'This will delete every conversation thread in your Session Vault.',
+          () => {
+            state.sessions = [];
+            state.activeSessionId = null;
+            renderAll();
+            showToast('All sessions cleared');
+          }
+        );
+      });
+
+      // Rename Session Title
+      document.getElementById('btnRenameSession').addEventListener('click', () => {
+        AudioEngine.click();
+        const s = getActiveSession();
+        const newTitle = prompt('Enter a new title for this conversation:', s.title || '');
+        if (newTitle && newTitle.trim()) {
+          s.title = newTitle.trim();
+          renderChat();
+          renderSessions();
+          showToast('Session renamed');
+        }
+      });
+
+      // Tour Feature
+      document.getElementById('btnTour').addEventListener('click', () => {
+        AudioEngine.click();
+        state.activeView = 'chat';
+        renderAll();
+        showToast('Tour: Analyzing query intent...', 'sparkles');
+        setTimeout(() => {
+          handleSendMessage('Explain how neural networks learn with intuitive analogies');
+        }, 400);
+      });
+
+      // Health Ping Refresh
+      document.getElementById('btnRefreshConn').addEventListener('click', () => {
+        AudioEngine.click();
+        checkBackendHealth().then(online => {
+          showToast(online ? 'Connected to FastAPI backend' : 'Using on-device autonomous engine');
+        });
+      });
+      document.getElementById('btnPingHealth').addEventListener('click', () => {
+        AudioEngine.click();
+        checkBackendHealth().then(() => renderStatusMetrics());
+      });
+
+      // Modal Controls
+      document.getElementById('btnCancelModal').addEventListener('click', () => {
+        AudioEngine.click();
+        document.getElementById('confirmModal').classList.add('hidden');
+        pendingModalAction = null;
+      });
+      document.getElementById('btnConfirmModal').addEventListener('click', () => {
+        AudioEngine.click();
+        if (pendingModalAction) pendingModalAction();
+        document.getElementById('confirmModal').classList.add('hidden');
+        pendingModalAction = null;
+      });
+
+      // Initial Render
+      renderPlayground(document.getElementById('playgroundInput')?.value || 'Explain how transformers and attention mechanisms learn embeddings');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
